@@ -1,0 +1,31 @@
+{
+  "documents": [
+    "--- Slide 1 ---\nQuality Inspection of Rice Grains\nTotal Quality Management case study | Defect analysis with the 7 TQM tools\nJatin Maganti | 2023003680\nDataset: Rice MSC (Koklu, Cinar & Taspinar, 2021)\n\n--- Slide 2 ---\nWhat data do we have?\n75,000\nrice grains inspected\n5\nvarieties, 15,000 grains each\n106\nimage features per grain\n0\ndefect or pass/fail labels\nThe catch: the file is a variety-classification dataset, not a defect log. No timestamps, no production lines. We derive non-conformity from a stated rule and label every substitution.\n2\n\n--- Slide 3 ---\nTurning image data into quality data\n1\nScreen per variety\nQ1 − 1.5×IQR to Q3 + 1.5×IQR, computed inside each variety\n2\nSeven characteristics\nArea, length, width, aspect ratio, solidity, lightness, yellowness\n3\nFlag the grain\nOutside any limit = non-conforming (one grain can fail several)\nRemember: flagged grains are atypical for their variety, not confirmed defects.\n3\n\n--- Slide 4 ---\nCheck sheet: 13.4% of grains are atypical\nType |",
+    " limit = non-conforming (one grain can fail several)\nRemember: flagged grains are atypical for their variety, not confirmed defects.\n3\n\n--- Slide 4 ---\nCheck sheet: 13.4% of grains are atypical\nType | Arborio | Basmati | Ipsala | Jasmine | Karacadag | Total\nSize (area) | 337 | 52 | 195 | 3,272 | 133 | 3,989\nLength | 312 | 121 | 282 | 2,968 | 129 | 3,812\nWidth | 353 | 119 | 270 | 2,591 | 247 | 3,580\nShape (aspect) | 420 | 304 | 543 | 268 | 264 | 1,799\nContour (solidity) | 182 | 437 | 66 | 260 | 726 | 1,671\nLightness | 162 | 205 | 110 | 97 | 243 | 817\nYellowness | 272 | 205 | 512 | 751 | 125 | 1,865\nNon-conforming grains | 1,426 | 1,226 | 1,472 | 4,374 | 1,572 | 10,070\nRate | 9.5% | 8.2% | 9.8% | 29.2% | 10.5% | 13.4%\n13.4%\nnon-conforming grains\n45%\nfail two or more limits\n10,070 of 75,000 grains breach at least one limit\n4\n\n--- Slide 5 ---\nPareto: grain dimensions dominate\n64.9%\nfrom size, length and width\nThree flags, one cause: they all measure grain dimension.\n80% is crossed at the 5",
+    "rains breach at least one limit\n4\n\n--- Slide 5 ---\nPareto: grain dimensions dominate\n64.9%\nfrom size, length and width\nThree flags, one cause: they all measure grain dimension.\n80% is crossed at the 5th type, so concentration is moderate, not a sharp 80/20.\n5\n\n--- Slide 6 ---\nJasmine is the hotspot\n43%\nof all non-conforming grains come from Jasmine (20% of records)\n82%\nof all size flags are Jasmine grains\n21%\nof Jasmine grains exceed 8,000 px area (median 5,402)\n6\n\n--- Slide 7 ---\nVarieties behave like separate processes\nHistogram: Ipsala has its own peak; Jasmine has a long right tail.\nScatter: pooled r ≈ 0.02, but within varieties r reaches 0.83 (Jasmine).\nLesson: stratify the data. Set limits and charts for each variety, never for the pooled file.\n7\n\n--- Slide 8 ---\nFishbone: six categories of likely causes\nClues from the data\nJasmine size tail: possible mixed paddy (Material)\n297 duplicate Ipsala rows: data handling (Measurement)\nHypotheses to test, not proven causes\n8\n\n--- Slide 9",
+    "ries of likely causes\nClues from the data\nJasmine size tail: possible mixed paddy (Material)\n297 duplicate Ipsala rows: data handling (Measurement)\nHypotheses to test, not proven causes\n8\n\n--- Slide 9 ---\nControl chart: Basmati grain length\n66\nof 15,000 points beyond limits, 64 on the low side\n-0.31\nskewness: short grains drive the signals\n0.006\nlag-1 autocorrelation: no drift in file order\nCL 202.34 | UCL 246.52 | LCL 158.15 px\nVerdict: not strictly in control, but no time pattern.\n9\n\n--- Slide 10 ---\nWhat we should do\n1\nFix the hotspot\nCheck Jasmine lots for mixing, add size grading before the sorter, set written specs per variety\n2\nControl measurement\nAuto-verify variety (99.8% accuracy), calibrate imaging, run per-variety SPC charts\n3\nCollect better data\nVerified defect labels, timestamps and batch IDs; remove 297 duplicate rows\n13.4%  →  ≈ 9.5%\nif Jasmine matched the other varieties (illustration, not a forecast)\n10",
+    "mps and batch IDs; remove 297 duplicate rows\n13.4%  →  ≈ 9.5%\nif Jasmine matched the other varieties (illustration, not a forecast)\n10"
+  ],
+  "metadata": [
+    {
+      "source": "TQM_Rice_Quality_Class_Presentation.pptx",
+      "chunk_id": 0
+    },
+    {
+      "source": "TQM_Rice_Quality_Class_Presentation.pptx",
+      "chunk_id": 1
+    },
+    {
+      "source": "TQM_Rice_Quality_Class_Presentation.pptx",
+      "chunk_id": 2
+    },
+    {
+      "source": "TQM_Rice_Quality_Class_Presentation.pptx",
+      "chunk_id": 3
+    },
+    {
+      "source": "TQM_Rice_Quality_Class_Presentation.pptx",
+      "chunk_id": 4
+    }
+  ]
+}
